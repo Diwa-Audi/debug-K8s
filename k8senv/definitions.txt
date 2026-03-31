@@ -1,0 +1,17 @@
+Pydantic = clean, safe, structured data handling in Python 
+FastAPI = Python framework to build APIs (backend) very fast and easily
+Uvicorn = ek server jo tumhari FastAPI app ko run karta hai
+
+{
+BaseModel = ek template (schema) jisme tum define karte ho ki data ka structure kaisa hona chahiye (ek data structure)
+BaseModel = Pydantic ka blueprint jisse tum safe aur structured data bana sakte ho
+}
+
+main.py 
+ResetRequest — contains which task the agent wants (easy, medium, hard)
+Action — contains what the agent diagnosed (error_type, root_cause, suggested_fix)
+StepRequest — wraps the Action
+
+
+POST request = jab tum server ko naya data bhejte ho (usually create karne ke liye)
+

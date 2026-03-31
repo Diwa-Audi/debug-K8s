@@ -1,0 +1,9 @@
+# fastapi — the web framework that creates your API endpoints (/reset, /step etc.). Think of it as the skeleton of your server.
+# uvicorn — the thing that actually runs FastAPI. FastAPI defines the routes, uvicorn serves them over HTTP.
+# pydantic — enforces that data coming into your API has the right shape and types. If someone sends reward: "hello" instead of reward: 0.5, pydantic catches it.
+# requests — lets your baseline.py script make HTTP calls to your own server to test it.
+
+fastapi==0.111.0
+uvicorn==0.29.0
+pydantic==2.7.1
+requests==2.31.0
