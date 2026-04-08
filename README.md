@@ -1,3 +1,11 @@
+---
+title: K8s Cascade Env
+emoji: 🚀
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+---
 # K8s Cascade Failure Environment
 
 An OpenEnv-compatible environment to evaluate AI agents on Kubernetes debugging tasks.
