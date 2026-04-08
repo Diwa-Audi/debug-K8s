@@ -1,0 +1,11 @@
+name: k8s-cascade-env
+description: Kubernetes event log environment for evaluating AI agents on debugging cascading failures.
+
+entrypoint: python main.py
+
+endpoints:
+  - /reset
+  - /step
+  - /state
+  - /tasks
+  - /grader
