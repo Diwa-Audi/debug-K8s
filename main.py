@@ -16,6 +16,9 @@ class Observation(BaseModel):
     instructions: str
     difficulty: str
 
+class ResetRequest(BaseModel):
+    task: str = "easy"
+
 
 class StepResponse(BaseModel):
     observation: Dict[str, Any]
@@ -26,6 +29,7 @@ class StepResponse(BaseModel):
 
 class ResetResponse(BaseModel):
     observation: Dict[str, Any]
+    info: Dict[str, Any]
 
 
 class StateResponse(BaseModel):
@@ -34,9 +38,6 @@ class StateResponse(BaseModel):
     steps: int
     task: str
 
-
-class ResetRequest(BaseModel):
-    task: str = "easy"
 
 
 class Action(BaseModel):
@@ -90,25 +91,28 @@ env_state = {
 
 
 # RESET
-@app.post("/reset", response_model=ResetResponse)  # Decorator (Post Request : client to server data sending)
-def reset(req: ResetRequest):
-    if req.task not in ["easy", "medium", "hard"]:
+@app.post("/reset", response_model=ResetResponse)
+def reset(req: Optional[ResetRequest] = None):
+    task_name = req.task if req else "easy"
+
+    if task_name not in ["easy", "medium", "hard"]:
         raise HTTPException(
             status_code=400,
-            detail=f"Unknown Task'{req.task}'. Choose from : easy , medium , hard",
+            detail=f"Unknown Task '{task_name}'"
         )
 
-    task = TASKS[req.task]
+    task = TASKS[task_name]
     episode = task.reset()
 
     env_state["task"] = task
-    env_state["episode"] = episode #current problem
-    env_state["task_name"] = req.task
+    env_state["episode"] = episode
+    env_state["task_name"] = task_name
     env_state["done"] = False
     env_state["steps"] = 0
 
     return {
-        "observation": episode["observation"]
+        "observation": episode["observation"],
+        "info": {}
     }
 
 
